@@ -5,7 +5,7 @@ Compares the five biggest US IT companies (Apple, Microsoft, Nvidia, Broadcom, C
 Code pulls and checks every number first. The AI only explains numbers that are already checked,
 and every number in an answer links back to its page, table and row in the report.
 
-> Status: work in progress. See "What still needs doing" below.
+> Try it: `pip install -r requirements.txt` then `streamlit run src/serve/chat.py` (SectorView Chat).
 
 ## How the pieces fit
 
@@ -30,7 +30,10 @@ python -m src.analysis.category "Is Nvidia or Cisco more profitable?"
 export ANTHROPIC_API_KEY=sk-ant-...
 export SECTORVIEW_MODEL=claude-haiku-5-5
 
-# API and web page
+# SectorView Chat: ChatGPT-style web app (pick reports, or fetch any 10-K from SEC by ticker)
+streamlit run src/serve/chat.py
+
+# API and Person C's three-pane page
 uvicorn src.serve.api:app --port 8000
 streamlit run src/serve/ui.py
 
